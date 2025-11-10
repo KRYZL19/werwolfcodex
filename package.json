@@ -1,0 +1,23 @@
+{
+  "name": "werwolfcodex",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Online multiplayer Werewolf platform",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace @werwolfcodex/server run dev",
+    "dev:client": "npm --workspace @werwolfcodex/client run dev",
+    "build": "npm --workspace @werwolfcodex/server run build && npm --workspace @werwolfcodex/client run build",
+    "lint": "npm --workspace @werwolfcodex/server run lint && npm --workspace @werwolfcodex/client run lint",
+    "format": "npm --workspace @werwolfcodex/server run format && npm --workspace @werwolfcodex/client run format",
+    "test": "npm --workspace @werwolfcodex/server run test && npm --workspace @werwolfcodex/client run test",
+    "db:migrate": "npm --workspace @werwolfcodex/server run db:migrate",
+    "db:generate": "npm --workspace @werwolfcodex/server run db:generate"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

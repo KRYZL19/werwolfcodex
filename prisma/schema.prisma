@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  username     String
+  createdAt    DateTime      @default(now())
+  LobbyMembers LobbyMember[]
+}
+
+model Lobby {
+  id         String        @id @default(cuid())
+  code       String        @unique
+  isPublic   Boolean       @default(false)
+  hostId     String
+  maxPlayers Int           @default(12)
+  configJson String        @default("{}")
+  createdAt  DateTime      @default(now())
+  members    LobbyMember[]
+  matches    Match[]
+}
+
+model LobbyMember {
+  id        String   @id @default(cuid())
+  lobbyId   String
+  userId    String
+  username  String
+  role      String?
+  isAlive   Boolean  @default(true)
+  joinedAt  DateTime @default(now())
+  Lobby     Lobby    @relation(fields: [lobbyId], references: [id], onDelete: Cascade)
+  User      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([lobbyId, username])
+}
+
+model Match {
+  id         String   @id @default(cuid())
+  lobbyId    String
+  seed       String
+  startedAt  DateTime @default(now())
+  endedAt    DateTime?
+  resultJson String   @default("{}")
+  Lobby      Lobby    @relation(fields: [lobbyId], references: [id], onDelete: SetNull)
+  events     Event[]
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  matchId   String
+  phase     String
+  actorId   String?
+  targetId  String?
+  payload   String
+  createdAt DateTime @default(now())
+  Match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+}
+
+model Chat {
+  id        String   @id @default(cuid())
+  matchId   String?
+  lobbyId   String?
+  userId    String
+  phase     String
+  text      String
+  createdAt DateTime @default(now())
+}
